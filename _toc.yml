@@ -35,6 +35,7 @@ parts:
   - file: workshops/workshop3/workshop3
     sections:
     - file: workshops/workshop3/workshop3_solution
+  - file: workshops/workshop4/README
 
 
 - caption: Проекти
