@@ -8,7 +8,7 @@ def create_meme(image_path, top_text, bottom_text, output_path, font_path="arial
     if resize_width:
         aspect_ratio = img.height / img.width
         new_height = int(resize_width * aspect_ratio)
-        img = img.resize((resize_width, new_height), Image.ANTIALIAS)
+        img = img.resize((resize_width, new_height), Image.Resampling.LANCZOS)
 
     draw = ImageDraw.Draw(img)
     width, height = img.size
@@ -25,13 +25,15 @@ def create_meme(image_path, top_text, bottom_text, output_path, font_path="arial
 
     # Add top text
     if top_text:
-        top_text_size = draw.textsize(top_text, font=font)
+        left, top, right, bottom = draw.textbbox((0, 0), top_text, font=font)
+        top_text_size = (right - left, bottom - top)
         top_position = ((width - top_text_size[0]) // 2, margin)
         draw.text(top_position, top_text, fill="white", font=font, stroke_fill="black", stroke_width=2)
 
     # Add bottom text
     if bottom_text:
-        bottom_text_size = draw.textsize(bottom_text, font=font)
+        left, top, right, bottom = draw.textbbox((0, 0), bottom_text, font=font)
+        bottom_text_size = (right - left, bottom - top)
         bottom_position = ((width - bottom_text_size[0]) // 2, height - bottom_text_size[1] - margin)
         draw.text(bottom_position, bottom_text, fill="white", font=font, stroke_fill="black", stroke_width=2)
 
